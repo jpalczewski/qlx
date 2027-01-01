@@ -120,6 +120,7 @@ func (m *mockInventoryStore) DeleteItem(id string) (string, error) {
 	}
 	return "", nil
 }
+func (m *mockInventoryStore) UnassignedItems() []store.Item { return nil }
 func (m *mockInventoryStore) MoveItem(id, containerID string) error {
 	if m.moveItem != nil {
 		return m.moveItem(id, containerID)

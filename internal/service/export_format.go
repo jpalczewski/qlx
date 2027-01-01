@@ -65,7 +65,8 @@ type jsonContainerNode struct {
 
 // jsonGroupedExport is the top-level structure for grouped JSON export.
 type jsonGroupedExport struct {
-	Containers []jsonContainerNode `json:"containers"`
+	Containers      []jsonContainerNode `json:"containers"`
+	UnassignedItems []store.ExportItem  `json:"unassigned_items,omitempty"`
 }
 
 // FormatCSV writes a CSV export to w with header:
@@ -129,6 +130,8 @@ func FormatJSONFlat(w io.Writer, items []store.ExportItem, paths map[string]stri
 
 // FormatJSONGrouped writes a nested JSON export to w, grouping items by container tree.
 // Structure: {"containers": [{"id":..., "name":..., "items":[...], "children":[...]}]}
+// Items without a container are listed in a top-level "unassigned_items" array,
+// which is omitted when there are none.
 // Nil tag slices are rendered as empty arrays.
 func FormatJSONGrouped(w io.Writer, containers []store.Container, items []store.ExportItem) error {
 	// Index items by container ID.
@@ -190,7 +193,7 @@ func FormatJSONGrouped(w io.Writer, containers []store.Container, items []store.
 
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
-	return enc.Encode(jsonGroupedExport{Containers: rootNodes})
+	return enc.Encode(jsonGroupedExport{Containers: rootNodes, UnassignedItems: itemsByContainer[""]})
 }
 
 // FormatMarkdownTable writes a pipe-delimited Markdown table to w with columns:
@@ -267,7 +270,8 @@ func containerTree(containers []store.Container) (roots []store.Container, byPar
 }
 
 // FormatMarkdownDocument writes a hierarchical Markdown document to w, using container
-// names as headers (## Name) and items as bullet points.
+// names as headers (## Name) and items as bullet points. Items without a
+// container follow in a closing "Unassigned" section.
 func FormatMarkdownDocument(w io.Writer, containers []store.Container, items []store.ExportItem) error {
 	itemsByContainer := make(map[string][]store.ExportItem)
 	for _, item := range items {
@@ -299,6 +303,20 @@ func FormatMarkdownDocument(w io.Writer, containers []store.Container, items []s
 
 	for _, r := range roots {
 		if err := writeNode(r); err != nil {
+			return err
+		}
+	}
+
+	if loose := itemsByContainer[""]; len(loose) > 0 {
+		if _, err := fmt.Fprint(w, "## Unassigned\n\n"); err != nil {
+			return err
+		}
+		for _, item := range loose {
+			if _, err := fmt.Fprintln(w, formatItemBullet(item)); err != nil {
+				return err
+			}
+		}
+		if _, err := fmt.Fprintln(w); err != nil {
 			return err
 		}
 	}

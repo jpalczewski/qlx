@@ -209,9 +209,16 @@
       if (items.length) {
         results.appendChild(groupLabel(results.getAttribute("data-label-items") || "", "items"));
         items.forEach(function (m) {
+          var extra = m.quantity > 1 ? "× " + m.quantity : "";
+          if (!m.container_id) {
+            // An unassigned item has no container page to open: go to the item itself.
+            resultLink("/items/" + encodeURIComponent(m.id), null, null, m.name,
+              results.getAttribute("data-label-unassigned") || "", extra);
+            return;
+          }
           var where = m.path || m.container_name || "";
           resultLink(containerURL(m.container_id, "?item=" + encodeURIComponent(m.id)), "item", m.id,
-            m.name, where, m.quantity > 1 ? "× " + m.quantity : "");
+            m.name, where, extra);
         });
       }
     }

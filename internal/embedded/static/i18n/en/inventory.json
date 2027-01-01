@@ -48,5 +48,13 @@
   "inventory.no_notes": "No notes yet",
   "inventory.confirm_delete_note": "Delete this note?",
   "inventory.note_saved": "Note saved",
-  "inventory.note_save_failed": "Failed to save note"
+  "inventory.note_save_failed": "Failed to save note",
+  "inventory.unassigned": "Unassigned",
+  "inventory.unassigned_hint": "Items without a container. You can describe them, print a label and move them later.",
+  "inventory.no_unassigned": "No unassigned items",
+  "inventory.back_to_unassigned": "Back to unassigned",
+  "inventory.item_added_to_container": "Item added to the container",
+  "inventory.quick_entry_item_placeholder": "New item... (x5 #tag ↵)",
+  "inventory.quick_entry_container_placeholder": "New container... (↵)",
+  "inventory.quick_entry_toggle": "Tab: item/container"
 }

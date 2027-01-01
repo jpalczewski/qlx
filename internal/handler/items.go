@@ -28,12 +28,38 @@ func NewItemHandler(inv *service.InventoryService, tmpl *service.TemplateService
 
 // RegisterRoutes registers item routes on the given mux.
 func (h *ItemHandler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /unassigned", h.Unassigned)
 	mux.HandleFunc("GET /items/{id}", h.Detail)
 	mux.HandleFunc("POST /items", h.Create)
 	mux.HandleFunc("PUT /items/{id}", h.Update)
 	mux.HandleFunc("DELETE /items/{id}", h.Delete)
 	mux.HandleFunc("PATCH /items/{id}/move", h.Move)
 	mux.HandleFunc("GET /items/{id}/edit", h.Edit)
+}
+
+// Unassigned handles GET /unassigned: the items that are not in any container.
+func (h *ItemHandler) Unassigned(w http.ResponseWriter, r *http.Request) {
+	items := h.inventory.UnassignedItems()
+	if items == nil {
+		items = []store.Item{}
+	}
+	h.resp.Respond(w, r, http.StatusOK, items, "unassigned", func() any {
+		return UnassignedData{Items: items}
+	})
+}
+
+// respondItemList responds with data as JSON, or with the page that lists the
+// items of containerID: the container page, or the unassigned page when empty.
+func (h *ItemHandler) respondItemList(w http.ResponseWriter, r *http.Request, status int, data any, containerID string) {
+	if containerID == "" {
+		h.resp.Respond(w, r, status, data, "unassigned", func() any {
+			return UnassignedData{Items: h.inventory.UnassignedItems()}
+		})
+		return
+	}
+	h.resp.Respond(w, r, status, data, "containers", func() any {
+		return buildContainerListVM(h.inventory, h.pm, h.templates, h.notes, containerID)
+	})
 }
 
 // Detail handles GET /items/{id}.
@@ -52,7 +78,7 @@ func (h *ItemHandler) Detail(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// Create handles POST /items.
+// Create handles POST /items. Without a container_id the item is created unassigned.
 func (h *ItemHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var req CreateItemRequest
 	if err := BindRequest(r, &req); err != nil {
@@ -63,11 +89,6 @@ func (h *ItemHandler) Create(w http.ResponseWriter, r *http.Request) {
 	// fields; read tag_ids slice directly from the parsed form.
 	if r.Form != nil {
 		req.TagIDs = r.Form["tag_ids"]
-	}
-
-	if req.ContainerID == "" {
-		h.resp.RespondError(w, r, fmt.Errorf("%w: container_id is required", store.ErrInvalidContainer))
-		return
 	}
 
 	if req.Quantity == 0 {
@@ -106,9 +127,7 @@ func (h *ItemHandler) Create(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	h.resp.Respond(w, r, http.StatusCreated, item, "containers", func() any {
-		return buildContainerListVM(h.inventory, h.pm, h.templates, h.notes, req.ContainerID)
-	})
+	h.respondItemList(w, r, http.StatusCreated, item, req.ContainerID)
 }
 
 // Update handles PUT /items/{id}.
@@ -144,9 +163,7 @@ func (h *ItemHandler) Delete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	h.resp.Respond(w, r, http.StatusNoContent, nil, "containers", func() any {
-		return buildContainerListVM(h.inventory, h.pm, h.templates, h.notes, containerID)
-	})
+	h.respondItemList(w, r, http.StatusNoContent, nil, containerID)
 }
 
 // Move handles PATCH /items/{id}/move.

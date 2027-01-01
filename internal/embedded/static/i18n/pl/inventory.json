@@ -48,5 +48,13 @@
   "inventory.no_notes": "Brak notatek",
   "inventory.confirm_delete_note": "Usunąć tę notatkę?",
   "inventory.note_saved": "Notatka zapisana",
-  "inventory.note_save_failed": "Nie udało się zapisać notatki"
+  "inventory.note_save_failed": "Nie udało się zapisać notatki",
+  "inventory.unassigned": "Nieprzypisane",
+  "inventory.unassigned_hint": "Przedmioty bez kontenera. Możesz je opisać, wydrukować naklejkę i przenieść później.",
+  "inventory.no_unassigned": "Brak nieprzypisanych przedmiotów",
+  "inventory.back_to_unassigned": "Wróć do nieprzypisanych",
+  "inventory.item_added_to_container": "Przedmiot dodany do kontenera",
+  "inventory.quick_entry_item_placeholder": "Nowy item... (x5 #tag ↵)",
+  "inventory.quick_entry_container_placeholder": "Nowy kontener... (↵)",
+  "inventory.quick_entry_toggle": "Tab: item/kontener"
 }

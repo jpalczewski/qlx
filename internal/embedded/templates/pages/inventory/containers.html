@@ -61,12 +61,12 @@
       data-container-only="true"
       {{- end }}>
       {{- if .Data.Container }}
-      <button type="button" class="qe-type-toggle" title="Tab: item/kontener">🏷</button>
+      <button type="button" class="qe-type-toggle" title="{{.T "inventory.quick_entry_toggle"}}">🏷</button>
       <div class="qe-input" contenteditable="true" role="textbox" spellcheck="false"
-           data-placeholder="Nowy item... (x5 #tag ↵)"></div>
+           data-placeholder="{{.T "inventory.quick_entry_item_placeholder"}}"></div>
       {{- else }}
       <div class="qe-input" contenteditable="true" role="textbox" spellcheck="false"
-           data-placeholder="Nowy kontener... (↵)"></div>
+           data-placeholder="{{.T "inventory.quick_entry_container_placeholder"}}"></div>
       {{- end }}
       <button type="button" class="qe-submit" title="Enter">↵</button>
     </div>
@@ -152,20 +152,5 @@
 <script src="/static/label-dither.js"></script>
 <script src="/static/label-print.js"></script>
 {{ end }}
-<script>
-(function() {
-  function initQE() {
-    var el = document.querySelector(".qe-tokenized");
-    if (!el) return;
-    new qlx.TokenizedQuickEntry({ el: el });
-  }
-  // On initial full page load, DOM may not be ready yet.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initQE);
-  } else {
-    // After HTMX swap the script is re-executed inline and DOM is already ready.
-    initQE();
-  }
-})();
-</script>
+{{ template "quick-entry-init" . }}
 {{ end }}
