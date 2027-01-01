@@ -21,8 +21,11 @@
     var prefillContainerIcon = el.dataset.prefillContainerIcon || "";
     var defaultContainerID   = el.dataset.defaultContainerId   || "";
 
-    // At the root only containers can be created: items cannot exist there.
+    // At the root only containers can be created; items without a container are added on the unassigned page.
     var containerOnly = el.dataset.containerOnly === "true";
+
+    // On the unassigned page only items are created, and a container is optional.
+    var itemOnly = el.dataset.itemOnly === "true";
 
     // mode: 'item' or 'container'
     var mode = containerOnly ? "container" : "item";
@@ -283,12 +286,12 @@
         url = "/items";
         target = "item-list";
         var itemContainerID = data.containerID || defaultContainerID;
-        if (!itemContainerID) {
-          // At the root there is no default container: an item must be placed with an @container token.
+        if (!itemContainerID && !itemOnly) {
+          // Outside the unassigned page an item needs a container: the default one or an @container token.
           notify("inventory.quick_entry_item_needs_container", true);
           return;
         }
-        form.append("container_id", itemContainerID);
+        if (itemContainerID) form.append("container_id", itemContainerID);
         form.append("quantity", String(data.qty));
       } else {
         url = "/containers";
@@ -304,7 +307,10 @@
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         return resp.text();
       }).then(function (html) {
-        var list = document.getElementById(target);
+        // An item sent to a container with @ does not belong on the unassigned list.
+        var placedElsewhere = itemOnly && data.containerID;
+        if (placedElsewhere) notify("inventory.item_added_to_container", false);
+        var list = placedElsewhere ? null : document.getElementById(target);
         if (list) {
           // Parse server-generated HTML fragment using DOMParser (trusted server response)
           var doc = (new DOMParser()).parseFromString(html, "text/html");
@@ -346,15 +352,15 @@
     // ------------------------------------------------------------------
 
     function toggleMode() {
-      if (containerOnly) return;
+      if (containerOnly || itemOnly) return;
       if (mode === "item") {
         mode = "container";
         if (toggleBtn) toggleBtn.textContent = "\uD83D\uDCE6"; // 📦
-        input.dataset.placeholder = "Nowy kontener... (\u21B5)";
+        input.dataset.placeholder = qlx.t("inventory.quick_entry_container_placeholder");
       } else {
         mode = "item";
         if (toggleBtn) toggleBtn.textContent = "\uD83C\uDFF7"; // 🏷
-        input.dataset.placeholder = "Nowy item... (x5 #tag \u21B5)";
+        input.dataset.placeholder = qlx.t("inventory.quick_entry_item_placeholder");
       }
     }
 

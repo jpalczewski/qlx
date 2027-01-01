@@ -25,7 +25,7 @@ type Container struct {
 
 type Item struct {
 	ID          string    `json:"id"`
-	ContainerID string    `json:"container_id"`
+	ContainerID string    `json:"container_id"` // empty when the item is unassigned
 	Name        string    `json:"name"`
 	Description string    `json:"description"`
 	CreatedAt   time.Time `json:"created_at"`

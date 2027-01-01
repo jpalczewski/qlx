@@ -9,27 +9,11 @@ import (
 // AllItems returns every item in the store, ordered by name.
 func (s *SQLiteStore) AllItems() []store.Item {
 	rows, err := s.db.Query(
-		`SELECT id, container_id, name, description, color, icon, quantity, created_at FROM items ORDER BY name`)
+		`SELECT ` + itemSelectCols + ` FROM items ORDER BY name`)
 	if err != nil {
 		return nil
 	}
-
-	// First pass: drain the cursor before issuing secondary queries (single-connection pool).
-	var items []store.Item
-	for rows.Next() {
-		item, err := scanItem(rows)
-		if err != nil {
-			continue
-		}
-		items = append(items, item)
-	}
-	_ = rows.Close()
-
-	// Second pass: populate tag IDs.
-	for i := range items {
-		items[i].TagIDs = s.itemTagIDs(items[i].ID)
-	}
-	return items
+	return s.scanItems(rows)
 }
 
 // ExportContainerTree returns a container and all its descendants using a recursive CTE.
@@ -78,7 +62,7 @@ func (s *SQLiteStore) ExportItems(containerID string, recursive bool) ([]store.E
 	switch {
 	case containerID == "":
 		query = `
-			SELECT i.id, i.name, i.description, i.quantity, i.container_id,
+			SELECT i.id, i.name, i.description, i.quantity, COALESCE(i.container_id, ''),
 			       i.created_at, COALESCE(GROUP_CONCAT(t.name, ';'), '') as tag_names
 			FROM items i
 			LEFT JOIN item_tags it ON it.item_id = i.id
@@ -93,7 +77,7 @@ func (s *SQLiteStore) ExportItems(containerID string, recursive bool) ([]store.E
 				SELECT c.id FROM containers c
 				JOIN subtree s ON c.parent_id = s.id
 			)
-			SELECT i.id, i.name, i.description, i.quantity, i.container_id,
+			SELECT i.id, i.name, i.description, i.quantity, COALESCE(i.container_id, ''),
 			       i.created_at, COALESCE(GROUP_CONCAT(t.name, ';'), '') as tag_names
 			FROM items i
 			LEFT JOIN item_tags it ON it.item_id = i.id
@@ -104,7 +88,7 @@ func (s *SQLiteStore) ExportItems(containerID string, recursive bool) ([]store.E
 		args = []any{containerID}
 	default:
 		query = `
-			SELECT i.id, i.name, i.description, i.quantity, i.container_id,
+			SELECT i.id, i.name, i.description, i.quantity, COALESCE(i.container_id, ''),
 			       i.created_at, COALESCE(GROUP_CONCAT(t.name, ';'), '') as tag_names
 			FROM items i
 			LEFT JOIN item_tags it ON it.item_id = i.id

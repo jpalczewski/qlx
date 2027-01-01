@@ -122,8 +122,8 @@
       return;
     }
 
-    // Container detail page — check for container-detail element (specific container, not root list)
-    var containerDetail = document.querySelector(".container-view .container-detail");
+    // Container detail page (specific container, not root list) or the unassigned items page
+    var containerDetail = document.querySelector(".container-view .container-detail, .unassigned-view");
     if (containerDetail) {
       // Selection mode with items selected — bulk move
       if (qlx.isSelectionMode && qlx.isSelectionMode() && qlx.selectionSize && qlx.selectionSize() > 0) {

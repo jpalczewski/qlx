@@ -112,9 +112,15 @@ func (s *InventoryService) GetItem(id string) *store.Item {
 	return s.store.GetItem(id)
 }
 
+// UnassignedItems returns the items that are not in any container.
+func (s *InventoryService) UnassignedItems() []store.Item {
+	return s.store.UnassignedItems()
+}
+
 // --- Item mutation methods ---
 
-// CreateItem creates a new item and persists the change.
+// CreateItem creates a new item and persists the change. An empty containerID
+// leaves the item unassigned.
 func (s *InventoryService) CreateItem(containerID, name, desc string, qty int, color, icon string) (*store.Item, error) {
 	if err := validate.Name(name, validate.MaxNameLength); err != nil {
 		return nil, err
