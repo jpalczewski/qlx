@@ -11,8 +11,16 @@ async function dragTo(page: Page, source: Locator, target: Locator): Promise<voi
   await source.dispatchEvent('dragstart', { dataTransfer });
   await target.dispatchEvent('dragenter', { dataTransfer });
   await target.dispatchEvent('dragover',  { dataTransfer });
-  await target.dispatchEvent('drop',      { dataTransfer });
-  await source.dispatchEvent('dragend',   { dataTransfer });
+
+  // The drop handler removes the source from the DOM once the move succeeds, so a
+  // separate locator call for dragend may find nothing. Fire both in one task, as
+  // browsers do.
+  const targetHandle = await target.elementHandle();
+  await source.evaluate((src, { tgt, dt }) => {
+    const init = { bubbles: true, cancelable: true, composed: true, dataTransfer: dt };
+    tgt!.dispatchEvent(new DragEvent('drop', init));
+    src.dispatchEvent(new DragEvent('dragend', init));
+  }, { tgt: targetHandle, dt: dataTransfer });
 }
 
 test.describe('Drag and drop', () => {
