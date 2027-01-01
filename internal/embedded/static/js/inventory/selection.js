@@ -122,7 +122,7 @@
     bar.appendChild(countSpan);
 
     var moveBtn = document.createElement("button");
-    moveBtn.className = "btn btn-secondary btn-small";
+    moveBtn.className = "btn btn-small";
     moveBtn.textContent = qlx.t("action.move_to");
     moveBtn.addEventListener("click", function () {
       if (qlx.openMovePicker) qlx.openMovePicker();
@@ -130,7 +130,7 @@
     bar.appendChild(moveBtn);
 
     var tagBtn = document.createElement("button");
-    tagBtn.className = "btn btn-secondary btn-small";
+    tagBtn.className = "btn btn-small";
     tagBtn.textContent = qlx.t("tags.tag_action") + "...";
     tagBtn.addEventListener("click", function () {
       if (qlx.openTagPicker) qlx.openTagPicker();
@@ -146,7 +146,7 @@
     bar.appendChild(deleteBtn);
 
     var clearBtn = document.createElement("button");
-    clearBtn.className = "btn btn-secondary btn-small";
+    clearBtn.className = "btn btn-small";
     clearBtn.textContent = qlx.t("bulk.deselect");
     clearBtn.addEventListener("click", qlx.clearSelection);
     bar.appendChild(clearBtn);

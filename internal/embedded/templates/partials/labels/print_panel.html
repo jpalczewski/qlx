@@ -44,8 +44,8 @@
             <label class="checkbox-label"><input type="checkbox" data-print-children checked> {{ .ChildrenLabel }}</label>
         </div>
         <div class="print-actions">
-            <button data-print-preview class="button secondary">{{ .PreviewLabel }}</button>
-            <button data-print-btn>{{ .ContainerPrintLabel }}</button>
+            <button data-print-preview class="btn">{{ .PreviewLabel }}</button>
+            <button data-print-btn class="btn btn-primary">{{ .ContainerPrintLabel }}</button>
         </div>
         <div data-print-result></div>
     </div>
@@ -70,8 +70,8 @@
         </div>
         {{ template "print-quantity-controls" . }}
         <div class="print-actions">
-            <button data-print-preview class="button secondary">{{ .PreviewLabel }}</button>
-            <button data-print-btn>{{ .BulkPrintLabel }}</button>
+            <button data-print-preview class="btn">{{ .PreviewLabel }}</button>
+            <button data-print-btn class="btn btn-primary">{{ .BulkPrintLabel }}</button>
         </div>
         <div data-print-result></div>
     </div>

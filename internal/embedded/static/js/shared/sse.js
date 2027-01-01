@@ -183,7 +183,7 @@
   function addReconnectButton(card, printerId) {
     if (card.querySelector(".reconnect-btn")) return;
     var btn = document.createElement("button");
-    btn.className = "reconnect-btn btn btn-sm";
+    btn.className = "reconnect-btn btn btn-small";
     btn.textContent = qlx.t("printers.reconnect");
     btn.addEventListener("click", function () {
       fetch("/printers/" + printerId + "/reconnect", { method: "POST" })

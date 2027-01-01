@@ -27,6 +27,14 @@ test.describe('Working set rail', () => {
     const parent = await createContainer(page, app.baseURL, uniq('Shelf'));
     const box = await createContainer(page, app.baseURL, uniq('Binder'), parent.id);
 
+    // Other specs on this worker share the server and may have left pins behind.
+    await page.goto(`${app.baseURL}/containers`);
+    const leftovers = await page.locator('[data-rail-unpin]').evaluateAll(els => els.map(el => el.getAttribute('data-rail-unpin')));
+    for (const id of leftovers) {
+      const res = await page.request.delete(`${app.baseURL}/api/working-set/pins/${id}`);
+      expect(res.ok()).toBe(true);
+    }
+
     await page.goto(`${app.baseURL}/containers/${box.id}`);
     const star = page.locator('[data-pin-toggle]');
     await expect(star).toHaveAttribute('aria-pressed', 'false');

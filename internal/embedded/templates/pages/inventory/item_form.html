@@ -35,8 +35,8 @@
     {{ end }}
 
         <div class="actions">
-            <button type="submit">{{ if .Data.Item }}{{.T "action.save"}}{{ else }}{{.T "inventory.create"}}{{ end }}</button>
-            <a href="{{ if .Data.Item }}/items/{{ .Data.Item.ID }}{{ else }}/containers/{{ .Data.ContainerID }}/items{{ end }}" hx-get="{{ if .Data.Item }}/items/{{ .Data.Item.ID }}{{ else }}/containers/{{ .Data.ContainerID }}/items{{ end }}" hx-target="#content" class="button secondary">{{.T "action.cancel"}}</a>
+            <button type="submit" class="btn btn-primary">{{ if .Data.Item }}{{.T "action.save"}}{{ else }}{{.T "inventory.create"}}{{ end }}</button>
+            <a href="{{ if .Data.Item }}/items/{{ .Data.Item.ID }}{{ else }}/containers/{{ .Data.ContainerID }}/items{{ end }}" hx-get="{{ if .Data.Item }}/items/{{ .Data.Item.ID }}{{ else }}/containers/{{ .Data.ContainerID }}/items{{ end }}" hx-target="#content" class="btn">{{.T "action.cancel"}}</a>
         </div>
     </form>
 </div>

@@ -20,8 +20,8 @@ a.drag-over {
 }
 
 .breadcrumb a[data-drop-id].drag-over {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    color: #fff;
     border-radius: 4px;
     padding: 0.2rem 0.5rem;
 }

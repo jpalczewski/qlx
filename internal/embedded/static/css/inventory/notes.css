@@ -156,13 +156,13 @@
 }
 
 .note-card-action-btn:hover {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    color: #fff;
 }
 
 .note-card-action-btn.danger:hover {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    color: #fff;
 }
 
 /* ---- Inline edit form (replaces card content in-place) ---- */
@@ -177,38 +177,16 @@
 .note-edit-title {
     width: 100%;
     padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    color: var(--color-text);
     font-size: var(--font-size-base);
     font-weight: 600;
-    font-family: inherit;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.note-edit-title:focus {
-    border-color: var(--color-accent);
 }
 
 .note-edit-content {
     width: 100%;
     padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    color: var(--color-text);
     font-size: var(--font-size-sm);
-    font-family: inherit;
     resize: vertical;
     min-height: 4rem;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.note-edit-content:focus {
-    border-color: var(--color-accent);
 }
 
 .note-edit-footer {

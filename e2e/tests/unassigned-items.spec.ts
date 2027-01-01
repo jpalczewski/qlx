@@ -93,7 +93,7 @@ test.describe('Unassigned items', () => {
 
     await page.goto(`${app.baseURL}/items/${item.id}`);
     page.on('dialog', d => d.accept());
-    await page.locator('.item-footer .btn-action-danger').click();
+    await page.locator('.item-footer .btn-danger').click();
     await expect(page.locator('.unassigned-view')).toBeVisible();
     expect((await page.request.get(`${app.baseURL}/items/${item.id}`, { headers: json })).status()).toBe(404);
   });

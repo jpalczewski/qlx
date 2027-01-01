@@ -1,104 +1,61 @@
+/* The one button. `.btn` is the neutral action; add one modifier for meaning
+   (.btn-primary, .btn-danger) and .btn-small for dense places. */
 .btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 2.5rem;
+    padding: var(--space-xs) var(--space-md);
+    border: 1px solid var(--color-border-field);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.95rem;
     font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
-    transition: all 0.2s;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+    border-color: var(--color-text);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .btn-primary {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+    color: #fff;
 }
 
 .btn-primary:hover {
-    background: var(--color-accent-hover);
-}
-
-.btn-secondary {
-    background: var(--color-bg-alt);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-}
-
-.btn-secondary:hover {
-    border-color: var(--color-accent);
+    background: var(--color-accent-fill-hover);
+    border-color: var(--color-accent-fill-hover);
 }
 
 .btn-danger {
     background: transparent;
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    border-color: var(--color-accent-text);
+    color: var(--color-accent-text);
 }
 
 .btn-danger:hover {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+    color: #fff;
 }
 
 .btn-small {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
-}
-
-.btn-success {
-    background: var(--color-success);
-    color: white;
-}
-
-.btn-success:hover {
-    background: #3dba8f;
-}
-
-a.button,
-button.button {
-    appearance: none;
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: 500;
-    font-family: inherit;
-    text-decoration: none;
-    background: var(--color-accent);
-    color: white;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-a.button:hover,
-button.button:hover {
-    background: var(--color-accent-hover);
-}
-
-a.button.secondary,
-button.button.secondary {
-    background: var(--color-bg-alt);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-}
-
-a.button.secondary:hover,
-button.button.secondary:hover {
-    border-color: var(--color-accent);
-}
-
-a.button.small,
-button.button.small {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
-}
-
-.button.primary {
-    background: var(--color-success);
-    color: white;
-}
-
-.button.primary:hover {
-    background: #3dba8f;
+    min-height: 2rem;
+    padding: var(--space-xs) 0.75rem;
+    font-size: var(--font-size-sm);
 }

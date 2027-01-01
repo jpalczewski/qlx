@@ -18,12 +18,12 @@
 
 .toast-success {
     background: rgba(78, 204, 163, 0.9);
-    color: white;
+    color: #fff;
 }
 
 .toast-error {
     background: rgba(233, 69, 96, 0.9);
-    color: white;
+    color: #fff;
 }
 
 .toast-fade {

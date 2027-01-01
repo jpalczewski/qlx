@@ -35,7 +35,7 @@
     flex-shrink: 0;
 }
 .quick-entry:focus-within .quick-entry-icon {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 .quick-entry input[type="text"] { flex: 1; }
 .quick-entry input[type="number"] {
@@ -55,7 +55,7 @@
     flex-shrink: 0;
 }
 .quick-entry:focus-within .quick-entry-submit {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 /* Collapsible description */
@@ -101,16 +101,6 @@
 .quick-entry-desc-body textarea {
     width: 100%;
     padding: 0.4rem;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    background: var(--color-bg);
-    color: var(--color-text);
     font-size: 0.85rem;
-    resize: vertical;
     margin-top: 0.25rem;
-    font-family: inherit;
-}
-.quick-entry-desc-body textarea:focus {
-    border-color: var(--color-accent);
-    outline: none;
 }

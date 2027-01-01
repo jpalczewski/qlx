@@ -4,10 +4,16 @@
     --color-bg-alt: #16213e;
     --color-bg-card: #0f3460;
     --color-text: #eee;
-    --color-text-muted: #888;
+    --color-text-muted: #a9b6cc;
     --color-accent: #e94560;
-    --color-accent-hover: #ff6b6b;
-    --color-border: #333;
+    --color-accent-hover: #ffa3b1;
+    /* Accent as text and as a fill behind white text: --color-accent is too
+       dark for the first and too light for the second (WCAG AA, 4.5:1). */
+    --color-accent-text: #ff8a9c;
+    --color-accent-fill: #d12f4b;
+    --color-accent-fill-hover: #b5263f;
+    --color-border: #2f4b78;
+    --color-border-field: #7488ad;
     --color-success: #4ecca3;
     --color-warning: #ffc93c;
     --color-error: #ef4444;
