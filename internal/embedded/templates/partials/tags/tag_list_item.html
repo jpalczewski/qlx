@@ -1,7 +1,19 @@
-{{ define "tag-list-item" }}
+{{/*
+  tag-pill renders one tag link. Parameters (dict):
+    Data       the store.Tag
+    ParentName optional parent tag name, shown before the tag name
+    ChildCount optional number of direct children, shown as a badge when > 0
+    Flash      true only for pills appended after the initial render
+*/}}
+{{ define "tag-pill" }}
 <a href="/tags/{{ .Data.ID }}" hx-get="/tags/{{ .Data.ID }}" hx-target="#content"
-   class="tag-pill flash"{{ if .Data.Color }} style="background-color: {{ paletteHex .Data.Color }}22; border-color: {{ paletteHex .Data.Color }}"{{ end }}>
+   class="tag-pill{{ if .Flash }} flash{{ end }}"{{ if .Data.Color }} style="background-color: {{ paletteHex .Data.Color }}22; border-color: {{ paletteHex .Data.Color }}"{{ end }}>
     {{ if .Data.Icon }}<span class="entity-icon">{{ icon .Data.Icon }}</span>{{ end }}
+    {{ if .ParentName }}<span class="tag-pill-parent">{{ .ParentName }} /</span>{{ end }}
     <span class="tag-pill-name">{{ .Data.Name }}</span>
+    {{ if .ChildCount }}<span class="tag-pill-badge">{{ .ChildCount }}</span>{{ end }}
 </a>
 {{ end }}
+
+{{/* tag-list-item is the freshly added pill returned to quick entry. */}}
+{{ define "tag-list-item" }}{{ template "tag-pill" dict "Data" .Data "Flash" true }}{{ end }}

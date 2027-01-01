@@ -14,8 +14,8 @@
   // Push URL to browser history for GET requests that replace #content.
   // This keeps the address bar in sync with the visible page so that
   // back/forward and page-relative logic (e.g. window.location.pathname)
-  // works correctly. Search-input requests are excluded to avoid polluting
-  // history on every keystroke.
+  // works correctly. Input-driven requests are excluded to avoid polluting
+  // history on every keystroke; navigation.js handles the global search box.
   document.body.addEventListener("htmx:afterRequest", function (event) {
     var detail = event.detail;
     if (!detail || !detail.successful) return;
@@ -31,5 +31,6 @@
     if (path && path !== current) {
       history.pushState(null, "", path);
     }
+    if (qlx.syncNavigation) qlx.syncNavigation();
   });
 })();

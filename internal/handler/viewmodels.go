@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/erxyi/qlx/internal/print/encoder"
+	"github.com/erxyi/qlx/internal/service"
 	"github.com/erxyi/qlx/internal/shared/webutil"
 	"github.com/erxyi/qlx/internal/store"
 )
@@ -125,8 +126,8 @@ type ItemFormData struct {
 // SearchResultsData is the view model for search results.
 type SearchResultsData struct {
 	Query      string
-	Containers []store.Container
-	Items      []store.Item
+	Containers []service.ContainerMatch
+	Items      []service.ItemMatch
 	Tags       []store.Tag
 	Notes      []store.Note
 }

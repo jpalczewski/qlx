@@ -1,16 +1,18 @@
 {{ define "search" }}
-<h1>{{.T "search.results_title"}} "{{ .Data.Query }}"</h1>
+<h1>{{ if .Data.Query }}{{.T "search.results_title"}} "{{ .Data.Query }}"{{ else }}{{.T "search.title"}}{{ end }}</h1>
 
-{{ if and (not .Data.Containers) (not .Data.Items) (not .Data.Tags) (not .Data.Notes) }}
+{{ if not .Data.Query }}
+<p class="empty-state">{{.T "search.prompt"}}</p>
+{{ else if and (not .Data.Containers) (not .Data.Items) (not .Data.Tags) (not .Data.Notes) }}
 <p class="empty-state">{{.T "search.no_results"}} "{{ .Data.Query }}"</p>
 {{ end }}
 
 {{ if .Data.Containers }}
 <section>
     <h2>{{.T "search.containers"}}</h2>
-    <ul class="container-list">
+    <ul class="inventory-list container-list">
     {{ range .Data.Containers }}
-        <li><a href="/containers/{{ .ID }}" hx-get="/containers/{{ .ID }}" hx-target="#content">{{ .Name }}</a></li>
+        {{ template "container-row" dict "Data" .Container "Path" .ParentPath }}
     {{ end }}
     </ul>
 </section>
@@ -19,9 +21,9 @@
 {{ if .Data.Items }}
 <section>
     <h2>{{.T "search.items"}}</h2>
-    <ul class="item-list">
+    <ul class="inventory-list item-list">
     {{ range .Data.Items }}
-        <li><a href="/items/{{ .ID }}" hx-get="/items/{{ .ID }}" hx-target="#content">{{ .Name }}</a></li>
+        {{ template "item-row" dict "Data" .Item "Path" (or .Path ($.T "inventory.unassigned")) }}
     {{ end }}
     </ul>
 </section>
@@ -30,11 +32,11 @@
 {{ if .Data.Tags }}
 <section>
     <h2>{{.T "search.tags"}}</h2>
-    <ul class="tag-list">
+    <div class="tag-pill-list">
     {{ range .Data.Tags }}
-        <li><a href="/tags?parent_id={{ .ID }}" hx-get="/tags?parent_id={{ .ID }}" hx-target="#content">{{ .Name }}</a></li>
+        {{ template "tag-pill" dict "Data" . "ParentName" (tagParentName .ParentID) }}
     {{ end }}
-    </ul>
+    </div>
 </section>
 {{ end }}
 

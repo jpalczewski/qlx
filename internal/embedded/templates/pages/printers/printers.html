@@ -139,14 +139,14 @@ function connectPrinter(id) {
     fetch('/printers/' + id + '/connect', {method: 'POST', headers: {'Accept': 'application/json'}})
         .then(function(r) { return r.json(); })
         .then(function(d) { if (d.error) showToast(d.error, true); else showToast(qlx.t('printers.state_connected'), false); })
-        .catch(function(e) { showToast('Error: ' + e, true); });
+        .catch(function(e) { showToast(qlx.t('printers.state_error') + ': ' + e, true); });
 }
 
 function disconnectPrinter(id) {
     fetch('/printers/' + id + '/disconnect', {method: 'POST', headers: {'Accept': 'application/json'}})
         .then(function(r) { return r.json(); })
         .then(function(d) { showToast(qlx.t('printers.state_disconnected'), false); })
-        .catch(function(e) { showToast('Error: ' + e, true); });
+        .catch(function(e) { showToast(qlx.t('printers.state_error') + ': ' + e, true); });
 }
 
 function fillPrinter(name, address) {

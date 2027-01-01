@@ -4,5 +4,7 @@
   "search.containers": "Containers",
   "search.items": "Items",
   "search.tags": "Tags",
-  "search.notes": "Notes"
+  "search.notes": "Notes",
+  "search.title": "Search",
+  "search.prompt": "Type what you are looking for."
 }

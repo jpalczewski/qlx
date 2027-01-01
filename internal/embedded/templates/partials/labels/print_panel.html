@@ -61,7 +61,7 @@
                 {{ range .Templates }}
                 <option value="{{ .ID }}" data-target="{{ .Target }}">{{ .Name }}</option>
                 {{ end }}
-                <optgroup label="Built-in">
+                <optgroup label="{{ .BuiltInLabel }}">
                     {{ range .Schemas }}
                     <option value="{{ . }}">{{ . }}</option>
                     {{ end }}

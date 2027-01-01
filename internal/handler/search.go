@@ -56,8 +56,8 @@ func (h *SearchHandler) Search(w http.ResponseWriter, r *http.Request) {
 	h.resp.Respond(w, r, http.StatusOK, data, "search", func() any {
 		return SearchResultsData{
 			Query:      q,
-			Containers: containers,
-			Items:      items,
+			Containers: h.search.WithParentPaths(containers),
+			Items:      h.search.WithItemPaths(items),
 			Tags:       tags,
 			Notes:      notes,
 		}

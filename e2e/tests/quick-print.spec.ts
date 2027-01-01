@@ -19,8 +19,9 @@ test.describe('Quick Print', () => {
     await page.goto(`${app.baseURL}/containers`, { waitUntil: 'domcontentloaded' });
 
     // Click Quick Print nav link
+    const loaded = page.waitForResponse(r => r.url().includes('/quick-print'));
     await page.click('a[href="/quick-print"]');
-    await page.waitForResponse(r => r.url().includes('/quick-print'));
+    await loaded;
 
     const form = page.locator('[data-print-form][data-print-mode="adhoc"]');
     await expect(form.locator('[data-print-text]')).toBeVisible();

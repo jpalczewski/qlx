@@ -143,7 +143,7 @@ func TestContainersRoot_HasNoItemsSection(t *testing.T) {
 	if !strings.Contains(body, `id="container-list"`) {
 		t.Fatal("root must list child containers")
 	}
-	for _, bad := range []string{`id="item-list"`, `class="items"`, "Brak przedmiotów", "qe-type-toggle", "Nowy item"} {
+	for _, bad := range []string{`id="item-list"`, `class="items"`, "Brak przedmiotów", "qe-type-toggle", "Nowy przedmiot"} {
 		if strings.Contains(body, bad) {
 			t.Errorf("root view must not contain %q", bad)
 		}
@@ -156,7 +156,7 @@ func TestContainersRoot_HasNoItemsSection(t *testing.T) {
 func TestContainerView_KeepsItemsSection(t *testing.T) {
 	e := newHomeEnv(t)
 	body := e.get("/containers/"+e.box.ID, nil).Body.String()
-	for _, want := range []string{`id="item-list"`, "qe-type-toggle", "Nowy item", "Resistor"} {
+	for _, want := range []string{`id="item-list"`, "qe-type-toggle", "Nowy przedmiot", "Resistor"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("container view missing %q", want)
 		}

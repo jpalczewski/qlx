@@ -410,7 +410,7 @@
         var img = document.createElement("img");
         img.src = url;
         img.className = "preview-image";
-        img.alt = "Label preview";
+        img.alt = qlx.t("labels.preview_title");
         if (vals.layout === PAIR && vals.pairPages !== "first" && !result.warning) {
           img.setAttribute("data-preview-pair", "");
         }
