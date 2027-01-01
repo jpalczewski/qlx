@@ -75,7 +75,7 @@ internal/
 
 ### HTMX Navigation
 
-Links use `hx-get` + `hx-target="#content"` without `hx-push-url`. URL sync is handled by a global `htmx:afterRequest` hook in `internal/embedded/static/js/shared/htmx-hooks.js` — do not add per-link `hx-push-url`. Tag autocomplete inputs must be wrapped in `<div class="tag-ac-wrap">` for correct dropdown positioning.
+Links use `hx-get` + `hx-target="#content"` without `hx-push-url`. URL sync is handled by a global `htmx:afterRequest` hook in `internal/embedded/static/js/shared/htmx-hooks.js` — do not add per-link `hx-push-url`. Back/forward, the current-section marker in the top menu and the global search history live in `js/shared/navigation.js`. Tag autocomplete inputs must be wrapped in `<div class="tag-ac-wrap">` for correct dropdown positioning.
 
 ### Print Workflow
 

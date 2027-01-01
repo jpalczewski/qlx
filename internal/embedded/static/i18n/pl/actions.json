@@ -8,5 +8,6 @@
   "action.print_all": "Drukuj wszystkie",
   "action.edit": "Edytuj",
   "action.create": "Utwórz",
-  "action.export": "Eksport"
+  "action.export": "Eksport",
+  "action.close": "Zamknij"
 }

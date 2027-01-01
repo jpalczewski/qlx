@@ -4,5 +4,7 @@
   "search.containers": "Kontenery",
   "search.items": "Przedmioty",
   "search.tags": "Tagi",
-  "search.notes": "Notatki"
+  "search.notes": "Notatki",
+  "search.title": "Szukaj",
+  "search.prompt": "Wpisz, czego szukasz."
 }

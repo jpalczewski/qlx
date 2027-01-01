@@ -1,4 +1,6 @@
 {
   "form.name": "Name *",
-  "form.description": "Description"
+  "form.description": "Description",
+  "form.color": "Color",
+  "form.icon": "Icon"
 }

@@ -124,7 +124,7 @@ test.describe('Container tree root', () => {
     await expect(page.locator('.qe-type-toggle')).toHaveCount(0);
     const input = page.locator('.qe-input');
     await expect(input).toHaveAttribute('data-placeholder', /Nowy kontener/);
-    await expect(input).not.toHaveAttribute('data-placeholder', /Nowy item/);
+    await expect(input).not.toHaveAttribute('data-placeholder', /Nowy przedmiot/);
   });
 
   test('root quick entry creates containers only, even after Tab', async ({ page, app }) => {

@@ -1,4 +1,5 @@
-nav {
+/* Scoped to the top bar: breadcrumbs are <nav> elements too. */
+body > nav {
     background: var(--color-bg-alt);
     padding: var(--space-sm) var(--space-md);
     display: flex;
@@ -10,7 +11,7 @@ nav {
     z-index: 50;
 }
 
-nav a {
+body > nav a {
     color: var(--color-text-muted);
     text-decoration: none;
     font-size: var(--font-size-sm);
@@ -18,22 +19,27 @@ nav a {
     transition: color 0.2s;
 }
 
-nav a:hover {
+body > nav a:hover {
     color: var(--color-text);
 }
 
-nav .brand {
+body > nav a[aria-current] {
+    color: var(--color-text);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+body > nav .brand {
     color: var(--color-accent);
     font-weight: bold;
     font-size: 1.2rem;
     margin-right: var(--space-sm);
 }
 
-nav .brand:hover {
+body > nav .brand:hover {
     color: var(--color-accent-hover);
 }
 
-nav .nav-settings {
+body > nav .nav-settings {
     font-size: var(--font-size-base);
     margin-left: auto;
 }

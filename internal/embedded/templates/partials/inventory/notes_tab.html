@@ -25,7 +25,7 @@
     <ul class="note-list">
         {{ $root := . }}
         {{ range .Data.Notes }}
-        {{ template "note-card" dict "Data" . }}
+        {{ template "note-card-body" dict "Data" . "Page" $root }}
         {{ else }}
         <li class="empty-state">{{ $root.T "inventory.no_notes" }}</li>
         {{ end }}

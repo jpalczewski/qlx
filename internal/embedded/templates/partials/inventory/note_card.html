@@ -1,4 +1,9 @@
-{{ define "note-card" }}
+{{/*
+  note-card-body renders one note card. Parameters (dict):
+    Data  the store.Note
+    Page  the PageData, for translations
+*/}}
+{{ define "note-card-body" }}
 <article class="note-card flash"
          data-note-id="{{ .Data.ID }}"
          data-note-title="{{ .Data.Title }}"
@@ -11,18 +16,18 @@
         <button class="note-card-action-btn"
                 type="button"
                 onclick="qlx.editNote(this.closest('.note-card'))"
-                title="Edit">✎</button>
+                title="{{ .Page.T "action.edit" }}">✎</button>
         <button class="note-card-action-btn"
                 type="button"
                 hx-post="/notes/{{ .Data.ID }}/print"
-                title="Print">🖶</button>
+                title="{{ .Page.T "action.print" }}">🖶</button>
         <button class="note-card-action-btn danger"
                 type="button"
                 hx-delete="/notes/{{ .Data.ID }}"
                 hx-target="closest article"
                 hx-swap="outerHTML"
-                hx-confirm="Delete this note?"
-                title="Delete">✕</button>
+                hx-confirm="{{ .Page.T "inventory.confirm_delete_note" }}"
+                title="{{ .Page.T "action.delete" }}">✕</button>
     </div>
     <h3 class="note-card-title">{{ .Data.Title }}</h3>
     {{ if .Data.Content }}
@@ -31,3 +36,6 @@
     <div class="note-card-meta">{{ .Data.CreatedAt.Format "2006-01-02" }}</div>
 </article>
 {{ end }}
+
+{{/* note-card is the freshly saved card returned by the notes endpoints. */}}
+{{ define "note-card" }}{{ template "note-card-body" dict "Data" .Data "Page" . }}{{ end }}

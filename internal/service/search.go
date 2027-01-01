@@ -13,6 +13,12 @@ type ItemMatch struct {
 	Path          string // full container path, e.g. "Shelf / Blue Box"
 }
 
+// ContainerMatch is a container search hit together with the path of its parent.
+type ContainerMatch struct {
+	Container  store.Container
+	ParentPath string // path above the container, empty for a root container
+}
+
 // SearchService provides search functionality (thin passthrough, no mutations).
 type SearchService struct {
 	store store.SearchStore
@@ -53,24 +59,53 @@ func (s *SearchService) SearchItemsWithPath(query string, limit int) []ItemMatch
 	if len(hits) > limit {
 		hits = hits[:limit]
 	}
-	type pathInfo struct{ name, path string }
-	cache := map[string]pathInfo{}
-	out := make([]ItemMatch, 0, len(hits))
-	for _, it := range hits {
-		p, ok := cache[it.ContainerID]
-		if !ok {
-			chain := s.store.ContainerPath(it.ContainerID)
-			names := make([]string, len(chain))
-			for i, c := range chain {
-				names[i] = c.Name
-			}
-			if len(chain) > 0 {
-				p.name = chain[len(chain)-1].Name
-			}
-			p.path = strings.Join(names, " / ")
-			cache[it.ContainerID] = p
-		}
+	return s.WithItemPaths(hits)
+}
+
+// WithItemPaths annotates items with the path of their container.
+func (s *SearchService) WithItemPaths(items []store.Item) []ItemMatch {
+	paths := s.pathLookup()
+	out := make([]ItemMatch, 0, len(items))
+	for _, it := range items {
+		p := paths(it.ContainerID)
 		out = append(out, ItemMatch{Item: it, ContainerName: p.name, Path: p.path})
 	}
 	return out
+}
+
+// WithParentPaths annotates containers with the path of their parent.
+func (s *SearchService) WithParentPaths(containers []store.Container) []ContainerMatch {
+	paths := s.pathLookup()
+	out := make([]ContainerMatch, 0, len(containers))
+	for _, c := range containers {
+		out = append(out, ContainerMatch{Container: c, ParentPath: paths(c.ParentID).path})
+	}
+	return out
+}
+
+type pathInfo struct{ name, path string }
+
+// pathLookup returns a function that resolves a container ID to its name and
+// full path, remembering containers it has already seen.
+func (s *SearchService) pathLookup() func(id string) pathInfo {
+	cache := map[string]pathInfo{}
+	return func(id string) pathInfo {
+		if id == "" {
+			return pathInfo{}
+		}
+		if p, ok := cache[id]; ok {
+			return p
+		}
+		chain := s.store.ContainerPath(id)
+		names := make([]string, len(chain))
+		for i, c := range chain {
+			names[i] = c.Name
+		}
+		p := pathInfo{path: strings.Join(names, " / ")}
+		if len(chain) > 0 {
+			p.name = chain[len(chain)-1].Name
+		}
+		cache[id] = p
+		return p
+	}
 }

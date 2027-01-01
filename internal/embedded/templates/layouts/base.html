@@ -48,6 +48,7 @@
     <script src="/static/js/shared/request.js" defer></script>
     <script src="/static/js/shared/sse.js" defer></script>
     <script src="/static/js/shared/htmx-hooks.js" defer></script>
+    <script src="/static/js/shared/navigation.js" defer></script>
     <script src="/static/js/shared/tabs.js" defer></script>
     <script src="/static/js/shared/tree-picker.js" defer></script>
     <script src="/static/js/shared/export-dialog.js" defer></script>
@@ -91,7 +92,7 @@
         {{ template "content" . }}
     </main>
     <aside id="working-rail" aria-label="{{.T "rail.title"}}" hx-get="/partials/rail" hx-trigger="load, workingSetChanged from:body" hx-swap="innerHTML"></aside>
-    {{ template "preview-dialog" }}
+    {{ template "preview-dialog" . }}
     <dialog id="quick-switcher" aria-label="{{.T "switcher.title"}}">
         <input type="text" id="qs-input" class="qs-input" role="combobox" aria-expanded="false" aria-controls="qs-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="{{.T "switcher.placeholder"}}" aria-label="{{.T "switcher.title"}}">
         <ul id="qs-list" class="qs-list" role="listbox" aria-label="{{.T "switcher.results"}}"></ul>

@@ -37,5 +37,6 @@
   "labels.layout_single": "Single label",
   "labels.print_description": "Print description",
   "labels.pair_first_only": "Print only the first label (title)",
-  "labels.pair_fallback": "A paired label is not available for this printer or media; a single label was used."
+  "labels.pair_fallback": "A paired label is not available for this printer or media; a single label was used.",
+  "labels.built_in": "Built-in"
 }

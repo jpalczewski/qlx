@@ -6,8 +6,8 @@
     gap: 0.5rem;
 }
 
-.container-list a,
-.item-list a {
+.container-list > li > a,
+.item-list > li > a {
     display: block;
     background: var(--color-bg-card);
     padding: 1rem;
@@ -18,8 +18,8 @@
     transition: all 0.2s;
 }
 
-.container-list a:hover,
-.item-list a:hover {
+.container-list > li > a:hover,
+.item-list > li > a:hover {
     border-color: var(--color-accent);
     background: var(--color-bg-alt);
 }
@@ -42,8 +42,8 @@
 }
 
 /* When a list item has tag chips, li becomes card with inline chips */
-.container-list li:has(.tag-chips),
-.item-list li:has(.tag-chips) {
+.container-list > li:has(> .tag-chips),
+.item-list > li:has(> .tag-chips) {
     display: flex;
     align-items: center;
     background: var(--color-bg-card);
@@ -52,14 +52,14 @@
     transition: all 0.2s;
 }
 
-.container-list li:has(.tag-chips):hover,
-.item-list li:has(.tag-chips):hover {
+.container-list > li:has(> .tag-chips):hover,
+.item-list > li:has(> .tag-chips):hover {
     border-color: var(--color-accent);
     background: var(--color-bg-alt);
 }
 
-.container-list li:has(.tag-chips) a,
-.item-list li:has(.tag-chips) a {
+.container-list > li:has(> .tag-chips) > a,
+.item-list > li:has(> .tag-chips) > a {
     flex: 1 1 0;
     min-width: 0;
     border: none;
@@ -67,8 +67,8 @@
     border-radius: 8px 0 0 8px;
 }
 
-.container-list li:has(.tag-chips) a:hover,
-.item-list li:has(.tag-chips) a:hover {
+.container-list > li:has(> .tag-chips) > a:hover,
+.item-list > li:has(> .tag-chips) > a:hover {
     background: transparent;
     border-color: transparent;
 }

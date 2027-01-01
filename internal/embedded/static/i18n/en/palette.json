@@ -1,0 +1,21 @@
+{
+  "palette.color_red": "Red",
+  "palette.color_orange": "Orange",
+  "palette.color_amber": "Amber",
+  "palette.color_yellow": "Yellow",
+  "palette.color_green": "Green",
+  "palette.color_teal": "Teal",
+  "palette.color_blue": "Blue",
+  "palette.color_indigo": "Indigo",
+  "palette.color_purple": "Purple",
+  "palette.color_pink": "Pink",
+  "palette.category_tools": "Tools",
+  "palette.category_electronics": "Electronics",
+  "palette.category_clothing": "Clothing",
+  "palette.category_food": "Food",
+  "palette.category_chemicals": "Chemicals",
+  "palette.category_office": "Office",
+  "palette.category_home": "Home",
+  "palette.category_transport": "Transport",
+  "palette.category_misc": "Misc"
+}

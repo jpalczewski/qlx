@@ -1,10 +1,10 @@
 {{ define "fields/icon-picker" }}
 <div class="form-group">
-    <label>Icon</label>
+    <label>{{ $.Page.T "form.icon" }}</label>
     <div class="icon-picker-categories" data-picker="icon">
         {{ range .allCategories }}
         <div class="icon-picker-category{{ if eq .Name $.firstCategory }} open{{ end }}">
-            <div class="icon-picker-category-header">{{ .Name }}</div>
+            <div class="icon-picker-category-header">{{ $.Page.T (printf "palette.category_%s" .Name) }}</div>
             <div class="icon-picker-grid">
                 {{ range .Icons }}
                 <button type="button"
