@@ -235,30 +235,14 @@ func (s *SQLiteStore) RemoveContainerTag(containerID, tagID string) error {
 // ItemsByTag returns all items associated with the given tag.
 func (s *SQLiteStore) ItemsByTag(tagID string) []store.Item {
 	rows, err := s.db.Query(`
-		SELECT i.id, i.container_id, i.name, i.description, i.color, i.icon, i.quantity, i.created_at
+		SELECT i.id, COALESCE(i.container_id, ''), i.name, i.description, i.color, i.icon, i.quantity, i.created_at
 		FROM items i
 		JOIN item_tags it ON it.item_id = i.id
 		WHERE it.tag_id = ?`, tagID)
 	if err != nil {
 		return nil
 	}
-
-	// First pass: drain rows before issuing secondary queries (single-connection pool).
-	var items []store.Item
-	for rows.Next() {
-		item, err := scanItem(rows)
-		if err != nil {
-			continue
-		}
-		items = append(items, item)
-	}
-	_ = rows.Close()
-
-	// Second pass: populate tag IDs.
-	for i := range items {
-		items[i].TagIDs = s.itemTagIDs(items[i].ID)
-	}
-	return items
+	return s.scanItems(rows)
 }
 
 // ContainersByTag returns all containers associated with the given tag.

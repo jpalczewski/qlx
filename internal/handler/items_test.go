@@ -82,3 +82,52 @@ func TestItemHandler_Detail_NotFound(t *testing.T) {
 		t.Fatalf("expected 404, got %d", w.Code)
 	}
 }
+
+func TestItemHandler_Unassigned(t *testing.T) {
+	h, inv := newTestItemHandler(t)
+	box, err := inv.CreateContainer("", "Box", "", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := inv.CreateItem(box.ID, "Boxed", "", 1, "", ""); err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	h.RegisterRoutes(mux)
+
+	do := func(method, path, body string) *httptest.ResponseRecorder {
+		t.Helper()
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest(method, path, bytes.NewReader([]byte(body)))
+		r.Header.Set("Content-Type", "application/json")
+		mux.ServeHTTP(w, r)
+		return w
+	}
+	list := func() []store.Item {
+		t.Helper()
+		w := do("GET", "/unassigned", "")
+		var items []store.Item
+		if err := json.Unmarshal(w.Body.Bytes(), &items); err != nil || items == nil {
+			t.Fatalf("GET /unassigned: %d %s (err %v)", w.Code, w.Body.String(), err)
+		}
+		return items
+	}
+
+	if n := len(list()); n != 0 {
+		t.Fatalf("%d unassigned items at start, want 0", n)
+	}
+	w := do("POST", "/items", `{"name":"Loose"}`)
+	if w.Code != http.StatusCreated {
+		t.Fatalf("create: %d %s", w.Code, w.Body.String())
+	}
+	items := list()
+	if len(items) != 1 || items[0].Name != "Loose" {
+		t.Fatalf("unassigned = %+v, want only Loose", items)
+	}
+	if w := do("PATCH", "/items/"+items[0].ID+"/move", `{"container_id":"`+box.ID+`"}`); w.Code != http.StatusOK {
+		t.Fatalf("move: %d %s", w.Code, w.Body.String())
+	}
+	if n := len(list()); n != 0 {
+		t.Errorf("%d unassigned items after the move, want 0", n)
+	}
+}

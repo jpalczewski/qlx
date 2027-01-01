@@ -168,14 +168,14 @@ test.describe('BindRequest edge cases', () => {
     expect(res.status()).toBe(400);
   });
 
-  test('POST item without container_id returns 400', async ({ request, app }) => {
+  test('POST item without container_id creates an unassigned item', async ({ request, app }) => {
     const res = await request.post(`${app.baseURL}/items`, {
       headers: { 'Accept': 'application/json' },
       data: { name: 'Orphan' },
     });
-    expect(res.status()).toBe(400);
+    expect(res.status()).toBe(201);
     const body = await res.json();
-    expect(body.error).toContain('container_id is required');
+    expect(body.container_id).toBe('');
   });
 });
 

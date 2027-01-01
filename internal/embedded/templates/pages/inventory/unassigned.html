@@ -1,0 +1,25 @@
+{{ define "unassigned" }}
+<div class="container-view unassigned-view">
+    <h1>{{.T "inventory.unassigned"}}</h1>
+    <p class="container-desc">{{.T "inventory.unassigned_hint"}}</p>
+
+    <div class="qe-tokenized" data-item-only="true">
+      <div class="qe-input" contenteditable="true" role="textbox" spellcheck="false"
+           aria-label="{{.T "inventory.add_item"}}"
+           data-placeholder="{{.T "inventory.quick_entry_item_placeholder"}}"></div>
+      <button type="button" class="qe-submit" title="Enter">↵</button>
+    </div>
+
+    <section class="items">
+        <h3>{{.T "inventory.items"}}</h3>
+        <ul id="item-list" class="inventory-list item-list">
+            {{ range .Data.Items }}
+            {{ template "item-row" dict "Data" . "Selectable" true }}
+            {{ else }}
+            <li class="empty-state">{{$.T "inventory.no_unassigned"}}</li>
+            {{ end }}
+        </ul>
+    </section>
+</div>
+{{ template "quick-entry-init" . }}
+{{ end }}

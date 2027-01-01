@@ -30,6 +30,11 @@ type ContainerListData struct {
 	NoteCount int
 }
 
+// UnassignedData is the view model for the page of items without a container.
+type UnassignedData struct {
+	Items []store.Item
+}
+
 // ItemDetailData is the view model for the item detail page.
 type ItemDetailData struct {
 	Item      *store.Item

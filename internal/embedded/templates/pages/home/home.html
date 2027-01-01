@@ -30,7 +30,7 @@
         <a class="button secondary" id="home-open-tree" href="/containers" hx-get="/containers" hx-target="#content">{{.T "home.all_containers"}}</a>
     </div>
     <ul id="home-search-results" class="home-results" hidden data-empty="{{.T "home.search_empty"}}"
-        data-label-containers="{{.T "home.search_containers"}}" data-label-items="{{.T "home.search_items"}}"></ul>
+        data-label-containers="{{.T "home.search_containers"}}" data-label-items="{{.T "home.search_items"}}" data-label-unassigned="{{.T "inventory.unassigned"}}"></ul>
 
     <div id="home-lists">
     {{ if or .Data.Pins .Data.Recents }}

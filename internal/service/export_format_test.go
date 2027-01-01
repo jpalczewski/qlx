@@ -127,3 +127,35 @@ func TestFormatCSV_Empty(t *testing.T) {
 		t.Errorf("got %d lines, want 1 (header only)", len(lines))
 	}
 }
+
+func TestFormat_UnassignedItems(t *testing.T) {
+	loose := store.ExportItem{ID: "loose", Name: "Loose Cable", Quantity: 1}
+	formats := []struct {
+		name, marker string
+		format       func(*bytes.Buffer, []store.ExportItem) error
+	}{
+		{"json grouped", `"unassigned_items"`, func(b *bytes.Buffer, items []store.ExportItem) error {
+			return FormatJSONGrouped(b, testContainers(), items)
+		}},
+		{"markdown document", "## Unassigned", func(b *bytes.Buffer, items []store.ExportItem) error {
+			return FormatMarkdownDocument(b, testContainers(), items)
+		}},
+	}
+	for _, f := range formats {
+		t.Run(f.name, func(t *testing.T) {
+			var with, without bytes.Buffer
+			if err := f.format(&with, append(testItems(), loose)); err != nil {
+				t.Fatal(err)
+			}
+			if err := f.format(&without, testItems()); err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(with.String(), f.marker) || !strings.Contains(with.String(), "Loose Cable") {
+				t.Errorf("unassigned item missing from export:\n%s", with.String())
+			}
+			if strings.Contains(without.String(), f.marker) {
+				t.Error("unassigned section present although every item has a container")
+			}
+		})
+	}
+}

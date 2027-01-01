@@ -227,14 +227,14 @@ test.describe('API contracts and error handling', () => {
       expect(body.error).toBe('name is required');
     });
 
-    test('item without container_id returns 400', async ({ request, app }) => {
+    test('item without container_id creates an unassigned item', async ({ request, app }) => {
       const res = await request.post(`${app.baseURL}/items`, {
         headers: { 'Accept': 'application/json' },
         data: { name: 'Orphan Item' },
       });
-      expect(res.status()).toBe(400);
+      expect(res.status()).toBe(201);
       const body = await res.json();
-      expect(body.error).toContain('container_id is required');
+      expect(body.container_id).toBe('');
     });
   });
 });

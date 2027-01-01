@@ -50,6 +50,9 @@ type ContainerStore interface {
 // ItemStore defines item-related store operations.
 type ItemStore interface {
 	GetItem(id string) *Item
+	// UnassignedItems returns the items that are not in any container.
+	UnassignedItems() []Item
+	// CreateItem creates an item; an empty containerID leaves it unassigned.
 	CreateItem(containerID, name, desc string, qty int, color, icon string) *Item
 	UpdateItem(id, name, desc string, qty int, color, icon string) (*Item, error)
 	DeleteItem(id string) (string, error) // returns containerID

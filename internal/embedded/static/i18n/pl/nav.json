@@ -1,6 +1,7 @@
 {
   "nav.home": "Magazyn",
   "nav.containers": "Segregatory",
+  "nav.unassigned": "Nieprzypisane",
   "nav.printers": "Drukarki",
   "nav.templates": "Szablony",
   "nav.tags": "Tagi",

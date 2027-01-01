@@ -29,7 +29,7 @@ func (s *SQLiteStore) SearchItems(query string) []store.Item {
 		return nil
 	}
 	rows, err := s.db.Query(`
-		SELECT i.id, i.container_id, i.name, i.description, i.color, i.icon, i.quantity, i.created_at
+		SELECT i.id, COALESCE(i.container_id, ''), i.name, i.description, i.color, i.icon, i.quantity, i.created_at
 		FROM items i
 		JOIN items_fts ON items_fts.rowid = i.rowid
 		WHERE items_fts MATCH ?
@@ -37,23 +37,7 @@ func (s *SQLiteStore) SearchItems(query string) []store.Item {
 	if err != nil {
 		return nil
 	}
-
-	// First pass: drain the cursor before issuing secondary queries (single-connection pool).
-	var items []store.Item
-	for rows.Next() {
-		item, err := scanItem(rows)
-		if err != nil {
-			continue
-		}
-		items = append(items, item)
-	}
-	_ = rows.Close()
-
-	// Second pass: populate tag IDs.
-	for i := range items {
-		items[i].TagIDs = s.itemTagIDs(items[i].ID)
-	}
-	return items
+	return s.scanItems(rows)
 }
 
 // SearchContainers performs a full-text search over containers using the FTS5 index.

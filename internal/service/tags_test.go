@@ -152,6 +152,7 @@ func (m *mockTagStore) DeleteItem(id string) (string, error) {
 	}
 	return "", nil
 }
+func (m *mockTagStore) UnassignedItems() []store.Item { return nil }
 func (m *mockTagStore) MoveItem(id, containerID string) error {
 	if m.moveItem != nil {
 		return m.moveItem(id, containerID)

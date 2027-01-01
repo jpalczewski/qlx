@@ -1,6 +1,7 @@
 {
   "nav.home": "Inventory",
   "nav.containers": "Containers",
+  "nav.unassigned": "Unassigned",
   "nav.printers": "Printers",
   "nav.templates": "Templates",
   "nav.tags": "Tags",

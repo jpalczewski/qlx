@@ -168,29 +168,11 @@ func (s *SQLiteStore) ContainerChildren(parentID string) []store.Container {
 // ContainerItems returns all items that belong to the given container.
 func (s *SQLiteStore) ContainerItems(containerID string) []store.Item {
 	rows, err := s.db.Query(
-		`SELECT id, container_id, name, description, color, icon, quantity, created_at FROM items WHERE container_id = ? ORDER BY name`,
-		containerID)
+		`SELECT `+itemSelectCols+` FROM items WHERE container_id = ? ORDER BY name`, containerID)
 	if err != nil {
 		return nil
 	}
-
-	// First pass: drain the cursor before issuing secondary queries.
-	var items []store.Item
-	for rows.Next() {
-		var item store.Item
-		if err := rows.Scan(&item.ID, &item.ContainerID, &item.Name, &item.Description,
-			&item.Color, &item.Icon, &item.Quantity, &item.CreatedAt); err != nil {
-			continue
-		}
-		items = append(items, item)
-	}
-	_ = rows.Close()
-
-	// Second pass: populate tag IDs.
-	for i := range items {
-		items[i].TagIDs = s.itemTagIDs(items[i].ID)
-	}
-	return items
+	return s.scanItems(rows)
 }
 
 // ContainerPath returns the path from the root container down to (and including) the container
