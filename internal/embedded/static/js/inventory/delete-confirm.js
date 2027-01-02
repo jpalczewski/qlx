@@ -20,7 +20,7 @@
     footer.className = "tree-picker-footer";
 
     var cancelBtn = document.createElement("button");
-    cancelBtn.className = "btn btn-secondary btn-small";
+    cancelBtn.className = "btn btn-small";
     cancelBtn.textContent = qlx.t("action.cancel");
     cancelBtn.type = "button";
     cancelBtn.addEventListener("click", function () { /** @type {HTMLDialogElement} */ (dlg).close(); });

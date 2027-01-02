@@ -1,7 +1,6 @@
 /* Flash highlight animation */
 @keyframes flash-highlight {
     0% { background-color: var(--color-accent); }
-    100% { background-color: transparent; }
 }
 .flash { animation: flash-highlight 1s ease-out; }
 

@@ -96,8 +96,8 @@
     </div>
     {{ end }}
     <div class="print-actions">
-        <button data-print-preview class="button secondary">{{ .PreviewLabel }}</button>
-        <button data-print-btn>{{ .ButtonText }}</button>
+        <button data-print-preview class="btn">{{ .PreviewLabel }}</button>
+        <button data-print-btn class="btn btn-primary">{{ .ButtonText }}</button>
     </div>
     {{ else }}
     <p class="empty">{{ .NoPrintersText }}. <a href="/printers" hx-get="/printers" hx-target="#content">{{ .AddPrinterText }}</a>.</p>

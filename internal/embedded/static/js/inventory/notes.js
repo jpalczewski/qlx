@@ -51,7 +51,7 @@
 
     var cancelBtn = document.createElement("button");
     cancelBtn.type = "button";
-    cancelBtn.className = "btn btn-secondary btn-small";
+    cancelBtn.className = "btn btn-small";
     cancelBtn.textContent = qlx.t("action.cancel");
     cancelBtn.addEventListener("click", function () {
       restoreCard(card, savedChildren);

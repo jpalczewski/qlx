@@ -13,17 +13,6 @@
 .home-search input[type="search"] {
     flex: 1;
     min-width: 0;
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--font-size-xl);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg);
-    color: var(--color-text);
-}
-
-.home-search input[type="search"]:focus {
-    outline: none;
-    border-color: var(--color-accent);
 }
 
 .home-section + .home-section {
@@ -242,10 +231,6 @@
     min-height: 2rem;
     padding: var(--space-xs) var(--space-sm);
     font-size: var(--font-size-sm);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg);
-    color: var(--color-text);
 }
 
 .home-result {

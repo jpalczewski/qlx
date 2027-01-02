@@ -32,7 +32,7 @@
         <input type="search" id="home-search" autocomplete="off" autofocus
                placeholder="{{.T "home.search_placeholder"}}" aria-label="{{.T "home.search_label"}}"
                aria-controls="home-search-results">
-        <a class="button secondary" id="home-open-tree" href="/containers" hx-get="/containers" hx-target="#content">{{.T "home.all_containers"}}</a>
+        <a class="btn" id="home-open-tree" href="/containers" hx-get="/containers" hx-target="#content">{{.T "home.all_containers"}}</a>
     </div>
     <ul id="home-search-results" class="home-results" hidden data-empty="{{.T "home.search_empty"}}"
         data-label-containers="{{.T "home.search_containers"}}" data-label-items="{{.T "home.search_items"}}" data-label-unassigned="{{.T "inventory.unassigned"}}"></ul>

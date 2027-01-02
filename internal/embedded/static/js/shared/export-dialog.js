@@ -94,7 +94,7 @@
     optFooter.className = "tree-picker-footer";
 
     var cancelBtn = document.createElement("button");
-    cancelBtn.className = "btn btn-secondary btn-small";
+    cancelBtn.className = "btn btn-small";
     cancelBtn.textContent = qlx.t("action.cancel");
     cancelBtn.type = "button";
     cancelBtn.addEventListener("click", function () { /** @type {HTMLDialogElement} */ (dlg).close(); });
@@ -127,14 +127,14 @@
     prevFooter.className = "tree-picker-footer";
 
     var prevCancelBtn = document.createElement("button");
-    prevCancelBtn.className = "btn btn-secondary btn-small";
+    prevCancelBtn.className = "btn btn-small";
     prevCancelBtn.textContent = qlx.t("action.cancel");
     prevCancelBtn.type = "button";
     prevCancelBtn.addEventListener("click", function () { /** @type {HTMLDialogElement} */ (dlg).close(); });
     prevFooter.appendChild(prevCancelBtn);
 
     var backBtn = document.createElement("button");
-    backBtn.className = "btn btn-secondary btn-small";
+    backBtn.className = "btn btn-small";
     backBtn.textContent = qlx.t("export.back");
     backBtn.type = "button";
     backBtn.addEventListener("click", function () {
@@ -144,7 +144,7 @@
     prevFooter.appendChild(backBtn);
 
     var downloadBtn = document.createElement("button");
-    downloadBtn.className = "btn btn-secondary btn-small";
+    downloadBtn.className = "btn btn-small";
     downloadBtn.textContent = qlx.t("export.download");
     downloadBtn.type = "button";
     downloadBtn.addEventListener("click", function () {

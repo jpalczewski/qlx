@@ -7,6 +7,11 @@ body {
     line-height: 1.6;
 }
 
+/* Links without a class of their own; the browser blue is unreadable here. */
+:where(a) {
+    color: var(--color-accent-text);
+}
+
 h1 {
     font-size: 1.5rem;
     margin-bottom: 1rem;
@@ -27,7 +32,7 @@ h2 {
 }
 
 .breadcrumb a {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     text-decoration: none;
 }
 
@@ -47,7 +52,7 @@ details summary {
     cursor: pointer;
     font-weight: 500;
     padding: 0.5rem 0;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     list-style: none;
 }
 
@@ -64,7 +69,7 @@ details summary::-webkit-details-marker {
 }
 
 .status-error {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 .status-muted {

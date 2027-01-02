@@ -32,7 +32,8 @@
 }
 
 /* A dot without a colour carries no information, so it is not drawn */
-.inventory-list .color-dot:not([style]) {
+.container-list .color-dot:not([style]),
+.item-list .color-dot:not([style]) {
     display: none;
 }
 
@@ -82,7 +83,7 @@
     margin-top: var(--space-sm);
 }
 
-.container-detail-header .button {
+.container-detail-header .btn {
     flex-shrink: 0;
     align-self: center;
 }
@@ -113,5 +114,5 @@
 .alert-error {
     background: rgba(233, 69, 96, 0.2);
     border: 1px solid var(--color-accent);
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }

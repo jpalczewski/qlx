@@ -23,8 +23,8 @@
 }
 
 .tag.active {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    color: #fff;
     border-color: var(--color-accent);
 }
 

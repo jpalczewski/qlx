@@ -50,17 +50,8 @@
 .designer-header input,
 .designer-header select {
     padding: 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    background: var(--color-bg);
-    color: var(--color-text);
+    min-height: 2rem;
     font-size: 0.9rem;
-}
-
-.designer-header input:focus,
-.designer-header select:focus {
-    outline: none;
-    border-color: var(--color-accent);
 }
 
 .designer-header label {
@@ -191,18 +182,8 @@
 .prop-group textarea {
     width: 100%;
     padding: 0.35rem;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    background: var(--color-bg);
-    color: var(--color-text);
+    min-height: 2rem;
     font-size: 0.8rem;
-}
-
-.prop-group input:focus,
-.prop-group select:focus,
-.prop-group textarea:focus {
-    outline: none;
-    border-color: var(--color-accent);
 }
 
 .prop-group input[type="checkbox"] {

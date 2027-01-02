@@ -15,15 +15,15 @@
                 {{ if .Data.Container.Description }}<p class="container-desc">{{ .Data.Container.Description }}</p>{{ end }}
             </div>
             {{ $pinned := IsPinned .Data.Container.ID }}
-            <button type="button" class="button secondary small pin-toggle" data-pin-toggle="{{ .Data.Container.ID }}"
+            <button type="button" class="btn btn-small pin-toggle" data-pin-toggle="{{ .Data.Container.ID }}"
                     aria-pressed="{{ if $pinned }}true{{ else }}false{{ end }}"
                     data-label-pin="{{.T "rail.pin"}}" data-label-unpin="{{.T "rail.unpin"}}"
                     aria-label="{{ if $pinned }}{{.T "rail.unpin"}}{{ else }}{{.T "rail.pin"}}{{ end }}"
                     title="{{ if $pinned }}{{.T "rail.unpin"}}{{ else }}{{.T "rail.pin"}}{{ end }}"><span aria-hidden="true" class="pin-star">{{ if $pinned }}★{{ else }}☆{{ end }}</span></button>
-            <button class="button secondary small" onclick="qlx.openMovePicker({id: '{{ .Data.Container.ID }}', type: 'container'})">{{.T "action.move_to"}}</button>
-            <a href="/containers/{{ .Data.Container.ID }}/edit" hx-get="/containers/{{ .Data.Container.ID }}/edit" hx-target="#content" class="button secondary small">{{.T "inventory.edit"}}</a>
+            <button class="btn btn-small" onclick="qlx.openMovePicker({id: '{{ .Data.Container.ID }}', type: 'container'})">{{.T "action.move_to"}}</button>
+            <a href="/containers/{{ .Data.Container.ID }}/edit" hx-get="/containers/{{ .Data.Container.ID }}/edit" hx-target="#content" class="btn btn-small">{{.T "inventory.edit"}}</a>
             <div class="dropdown">
-                <button class="button secondary small dropdown-toggle" onclick="this.parentElement.classList.toggle('open')" type="button">&#8943;</button>
+                <button class="btn btn-small dropdown-toggle" onclick="this.parentElement.classList.toggle('open')" type="button">&#8943;</button>
                 <div class="dropdown-menu">
                     <button class="dropdown-item" type="button" onclick="this.closest('.dropdown').classList.remove('open'); qlx.openExportDialog({containerId: '{{ .Data.Container.ID }}', containerName: '{{ .Data.Container.Name }}'})">{{.T "action.export"}}</button>
                 </div>
@@ -135,7 +135,7 @@
 
     {{ if and (not .Data.Children) (not .Data.Items) }}
     <section class="container-actions">
-        <button hx-delete="/containers/{{ .Data.Container.ID }}" hx-target="#content" hx-confirm="{{.T "inventory.confirm_delete_container"}}" class="danger">{{.T "inventory.delete_container"}}</button>
+        <button hx-delete="/containers/{{ .Data.Container.ID }}" hx-target="#content" hx-confirm="{{.T "inventory.confirm_delete_container"}}" class="btn btn-danger">{{.T "inventory.delete_container"}}</button>
     </section>
     {{ end }}
 

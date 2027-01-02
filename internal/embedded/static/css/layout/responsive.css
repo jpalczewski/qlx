@@ -12,9 +12,17 @@
         flex-direction: column;
     }
 
-    .btn {
+    .container-detail-header {
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+    }
+
+    .container-detail-text {
+        flex-basis: 70%;
+    }
+
+    .actions > .btn {
         width: 100%;
-        text-align: center;
     }
 }
 

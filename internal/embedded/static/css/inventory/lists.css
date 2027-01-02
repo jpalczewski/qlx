@@ -6,22 +6,51 @@
     gap: 0.5rem;
 }
 
-.container-list > li > a,
-.item-list > li > a {
-    display: block;
+/* The row is the card. What sits inside (link, badge, chips, actions) has no
+   box of its own, so every list looks the same. */
+.container-list > li:not(.empty-state),
+.item-list > li:not(.empty-state) {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
     background: var(--color-bg-card);
-    padding: 1rem;
-    border-radius: 8px;
     border: 1px solid var(--color-border);
-    text-decoration: none;
-    color: var(--color-text);
-    transition: all 0.2s;
+    border-radius: var(--radius-md);
+    transition: background-color 0.15s, border-color 0.15s;
 }
 
-.container-list > li > a:hover,
-.item-list > li > a:hover {
-    border-color: var(--color-accent);
+.container-list > li:not(.empty-state):hover,
+.item-list > li:not(.empty-state):hover {
+    border-color: var(--color-border-field);
     background: var(--color-bg-alt);
+}
+
+.container-list > li > a,
+.item-list > li > a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.75rem var(--space-md);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+/* Rows that carry their own actions: printers and label templates. */
+.row-body {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.75rem var(--space-md);
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.container-list .bulk-select,
+.item-list .bulk-select {
+    margin-left: var(--space-md);
 }
 
 .container-list .name,
@@ -30,47 +59,16 @@
     align-items: center;
     gap: 0.4rem;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: var(--font-size-base);
+    overflow-wrap: anywhere;
 }
 
 .container-list .desc,
 .item-list .desc {
     display: block;
     color: var(--color-text-muted);
-    font-size: 0.9rem;
-    margin-top: 0.25rem;
-}
-
-/* When a list item has tag chips, li becomes card with inline chips */
-.container-list > li:has(> .tag-chips),
-.item-list > li:has(> .tag-chips) {
-    display: flex;
-    align-items: center;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    transition: all 0.2s;
-}
-
-.container-list > li:has(> .tag-chips):hover,
-.item-list > li:has(> .tag-chips):hover {
-    border-color: var(--color-accent);
-    background: var(--color-bg-alt);
-}
-
-.container-list > li:has(> .tag-chips) > a,
-.item-list > li:has(> .tag-chips) > a {
-    flex: 1 1 0;
-    min-width: 0;
-    border: none;
-    background: transparent;
-    border-radius: 8px 0 0 8px;
-}
-
-.container-list > li:has(> .tag-chips) > a:hover,
-.item-list > li:has(> .tag-chips) > a:hover {
-    background: transparent;
-    border-color: transparent;
+    font-size: var(--font-size-sm);
+    margin-top: 2px;
 }
 
 /* Chips sit inline to the right, same size as detail page */
@@ -79,4 +77,21 @@
     flex: 0 0 auto;
     padding: 0.25rem 0.75rem;
     margin: 0;
+}
+
+@media (max-width: 600px) {
+    .container-list > li:has(> .tag-chips),
+    .item-list > li:has(> .tag-chips) {
+        flex-wrap: wrap;
+    }
+
+    .container-list > li > a,
+    .item-list > li > a {
+        flex-basis: 70%;
+    }
+
+    .container-list .tag-chips,
+    .item-list .tag-chips {
+        flex: 1 1 auto;
+    }
 }
